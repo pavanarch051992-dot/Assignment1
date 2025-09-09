@@ -1,7 +1,7 @@
-resource "azurerm_network_security_group" "example" {
-  name                = "example-nsg"
-  location            = var.location
-  resource_group_name = var.resource_group_name
+resource "azurerm_network_security_group" "testnsg" {
+  name                = "${terraform.workspace}-nsg_name"
+  location            = "${terraform.workspace}-location"
+  resource_group_name = "${terraform.workspace}-resource-group"
 
   security_rule {
     name                       = "Allow-HTTP"
@@ -53,5 +53,5 @@ resource "azurerm_network_security_group" "example" {
 }
 
 output "nsg_id" {
-  value = azurerm_network_security_group.example.id
+  value = azurerm_network_security_group.testnsg.id
 }
