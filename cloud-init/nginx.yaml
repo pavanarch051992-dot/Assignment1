@@ -1,0 +1,27 @@
+#cloud-init configuration for installing and configuring NGINX
+# This script will run on the virtual machine upon initialization
+
+# Install NGINX
+packages:
+  - nginx
+
+# Start and enable NGINX service
+runcmd:
+  - systemctl start nginx
+  - systemctl enable nginx
+
+# Set up a simple HTML page
+write_files:
+  - path: /var/www/html/index.html
+    content: |
+      <html>
+        <head>
+          <title>Welcome to NGINX!</title>
+        </head>
+        <body>
+          <h1>Hello, NGINX is running!</h1>
+        </body>
+      </html>
+
+# Ensure NGINX is accessible
+final_message: "The NGINX server has been installed and started."
